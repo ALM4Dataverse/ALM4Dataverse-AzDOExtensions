@@ -45,6 +45,15 @@ tfx extension create --manifest-globs vss-extension.json
 └── vss-extension.json            # Extension manifest
 ```
 
+## Documentation style
+
+Keep `README.md` (the published extension guide) and `overview.md` (the Marketplace overview)
+user-focused and aligned with the actual task inputs, outputs and authentication behavior. Put
+build/project/reference details here rather than in the user docs and release steps in
+`RELEASING.md`. Follow the [user documentation style](AGENTS.md#user-documentation-style), use
+version-specific docs links in package/release metadata, and update README, overview, tests and
+release metadata together.
+
 ## Releases
 
 The extension is published to the Azure DevOps Marketplace by the
