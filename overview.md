@@ -2,6 +2,8 @@
 
 Enhance your Power Platform ALM pipeline with modern authentication support including **WorkloadIdentityFederation**.
 
+Read the [extension guide](https://alm4dataverse.github.io/azdo-extensions/latest/guide/) for setup and task configuration.
+
 ## Key Features
 
 ### 🔐 Modern Authentication Support
