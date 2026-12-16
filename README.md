@@ -2,6 +2,8 @@
 
 Azure DevOps tasks for ALM4Dataverse with enhanced support for **WorkloadIdentityFederation** and **ManagedServiceIdentity** authentication in addition to traditional Service Principal authentication.
 
+Read the versioned documentation at [alm4dataverse.github.io/azdo-extensions](https://alm4dataverse.github.io/azdo-extensions/).
+
 ## Overview
 
 This extension provides an enhanced version of the Power Platform set-connection-variables task that supports modern authentication schemes including:
