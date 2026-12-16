@@ -1,0 +1,98 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to publish, for example v1.1.17
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Publish extension and release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Validate release metadata
+        run: node scripts/check-release.mjs "$RELEASE_TAG"
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build extension package
+        run: npm run build
+
+      - name: Locate the built VSIX
+        run: |
+          set -euo pipefail
+          version="${RELEASE_TAG#v}"
+          mapfile -t packages < <(find . -maxdepth 1 -name "*-${version}.vsix" -print)
+          if [ "${#packages[@]}" -ne 1 ]; then
+            echo "::error::Expected one VSIX package for version ${version}, found ${#packages[@]}."
+            exit 1
+          fi
+          echo "VSIX_PATH=${packages[0]}" >> "$GITHUB_ENV"
+          echo "Built ${packages[0]}"
+
+      - name: Publish to Azure DevOps Marketplace
+        env:
+          TFX_TOKEN: ${{ secrets.AZDO_MARKETPLACE_TOKEN || secrets.MARKETPLACE_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TFX_TOKEN" ]; then
+            echo "::error::Add an Azure DevOps Marketplace PAT with the Marketplace (Manage) scope as the repository or organization secret AZDO_MARKETPLACE_TOKEN (or MARKETPLACE_TOKEN)."
+            exit 1
+          fi
+          ./node_modules/.bin/tfx extension publish --vsix "$VSIX_PATH" --token "$TFX_TOKEN" --no-prompt
+
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          marker="<!-- alm4dataverse-azdo-docs-links -->"
+          docs_url="https://alm4dataverse.github.io/azdo-extensions/${RELEASE_TAG}/"
+          notes_file="$(mktemp)"
+          {
+            echo "$marker"
+            echo "## Documentation"
+            echo
+            echo "Read the [ALM4Dataverse Azure DevOps Extensions ${RELEASE_TAG} documentation](${docs_url})."
+          } > "$notes_file"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$VSIX_PATH" --clobber
+            body="$(gh release view "$RELEASE_TAG" --json body --jq '.body // ""')"
+            if [[ "$body" != *"$marker"* ]]; then
+              printf '\n%s\n' "$body" >> "$notes_file"
+              gh release edit "$RELEASE_TAG" --notes-file "$notes_file"
+            fi
+          else
+            gh release create "$RELEASE_TAG" "$VSIX_PATH" \
+              --verify-tag --generate-notes --title "$RELEASE_TAG" --notes-file "$notes_file"
+          fi
+          rm -f "$notes_file"
