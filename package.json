@@ -1,13 +1,15 @@
 {
   "name": "@alm4dataverse/azdo-extensions",
-  "version": "1.1.16",
+  "version": "1.1.17",
   "description": "Azure DevOps tasks for ALM4Dataverse with WorkloadIdentityFederation support, enhanced Azure DevOps compatibility, and automatic Azure SDK integration",
   "main": "index.js",
   "scripts": {
     "clean": "node -e \"const fs=require('fs');const rm=(p)=>{if(fs.existsSync(p)){if(fs.statSync(p).isDirectory()){fs.readdirSync(p).forEach(f=>rm(p+'/'+f));fs.rmdirSync(p)}else{fs.unlinkSync(p)}}};rm('dist')\"",
     "build": "npm run clean && webpack && copyfiles -u 1 \"src/tasks/**/task.json\" dist && tfx extension create",
     "watch": "webpack --watch",
-    "publish": "npm run build && tfx extension publish --publisher ALM4Dataverse --manifest-js vss-extension.json"
+    "publish": "npm run build && tfx extension publish --publisher alm4dataverse --manifest-globs vss-extension.json",
+    "release:prepare": "node scripts/set-version.mjs",
+    "release:check": "node scripts/check-release.mjs"
   },
   "author": "ALM4Dataverse",
   "license": "MIT",

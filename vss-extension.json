@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "alm4dataverse-azdo-extensions",
   "name": "ALM4Dataverse Azure DevOps Extensions",
-  "version": "1.1.16",
+  "version": "1.1.17",
   "publisher": "alm4dataverse",
   "description": "Azure DevOps tasks for ALM4Dataverse with enhanced support for WorkloadIdentityFederation authentication, Azure DevOps compatibility, and automatic Azure SDK integration",
   "tags": [
@@ -41,10 +41,10 @@
   },
   "links": {
     "getstarted": {
-      "uri": "https://alm4dataverse.github.io/azdo-extensions/latest/guide/#service-connection-setup"
+      "uri": "https://alm4dataverse.github.io/azdo-extensions/v1.1.17/guide/#service-connection-setup"
     },
     "learn": {
-      "uri": "https://alm4dataverse.github.io/azdo-extensions/latest/guide/"
+      "uri": "https://alm4dataverse.github.io/azdo-extensions/v1.1.17/guide/"
     },
     "repository": {
       "uri": "https://github.com/ALM4Dataverse/ALM4Dataverse-AzDOExtensions"
