@@ -40,19 +40,25 @@
     }
   },
   "links": {
+    "getstarted": {
+      "uri": "https://alm4dataverse.github.io/azdo-extensions/latest/guide/#service-connection-setup"
+    },
+    "learn": {
+      "uri": "https://alm4dataverse.github.io/azdo-extensions/latest/guide/"
+    },
     "repository": {
-      "uri": "https://github.com/rnwood/ALM4Dataverse-AzDOExtensions"
+      "uri": "https://github.com/ALM4Dataverse/ALM4Dataverse-AzDOExtensions"
     },
     "issues": {
-      "uri": "https://github.com/rnwood/ALM4Dataverse-AzDOExtensions/issues"
+      "uri": "https://github.com/ALM4Dataverse/ALM4Dataverse-AzDOExtensions/issues"
     },
     "support": {
-      "uri": "https://github.com/rnwood/ALM4Dataverse-AzDOExtensions/issues"
+      "uri": "https://github.com/ALM4Dataverse/ALM4Dataverse-AzDOExtensions/issues"
     }
   },
   "repository": {
     "type": "git",
-    "uri": "https://github.com/rnwood/ALM4Dataverse-AzDOExtensions"
+    "uri": "https://github.com/ALM4Dataverse/ALM4Dataverse-AzDOExtensions"
   },
   "files": [
     {

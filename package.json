@@ -13,7 +13,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/rnwood/ALM4Dataverse-AzDOExtensions"
+    "url": "https://github.com/ALM4Dataverse/ALM4Dataverse-AzDOExtensions"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
