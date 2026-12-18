@@ -24,7 +24,7 @@
     "ts-loader": "^9.5.4",
     "typescript": "^5.3.3",
     "webpack": "^5.104.1",
-    "webpack-cli": "^6.0.1"
+    "webpack-cli": "^7.3.3"
   },
   "dependencies": {
     "azure-devops-node-api": "^14.0.2",
