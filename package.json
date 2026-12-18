@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "azure-devops-node-api": "^14.0.2",
-    "azure-pipelines-task-lib": "^4.13.0",
+    "azure-pipelines-task-lib": "^5.283.3",
     "node-fetch": "^2.7.0",
     "tfx-cli": "^0.23.1"
   }
